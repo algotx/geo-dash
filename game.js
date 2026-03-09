@@ -1,8 +1,30 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-canvas.width = 1200;
-canvas.height = 600;
+// Responsive canvas sizing
+let scale = 1;
+function resizeCanvas() {
+    const container = document.getElementById('game-container');
+    const containerWidth = container.clientWidth;
+    const containerHeight = container.clientHeight;
+    
+    // Base dimensions
+    const baseWidth = 1200;
+    const baseHeight = 600;
+    
+    // Calculate scale to fit screen while maintaining aspect ratio
+    const scaleX = containerWidth / baseWidth;
+    const scaleY = containerHeight / baseHeight;
+    scale = Math.min(scaleX, scaleY, 1);
+    
+    canvas.width = baseWidth;
+    canvas.height = baseHeight;
+    canvas.style.width = (baseWidth * scale) + 'px';
+    canvas.style.height = (baseHeight * scale) + 'px';
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 
 // Game state
 let gameState = 'start'; // start, playing, gameOver
@@ -685,6 +707,16 @@ document.addEventListener('keydown', (e) => {
 });
 
 canvas.addEventListener('click', jump);
+
+// Touch controls for mobile
+canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    jump();
+});
+
+canvas.addEventListener('touchend', (e) => {
+    e.preventDefault();
+});
 
 // Collision detection
 function checkCollision(rect1, rect2) {
