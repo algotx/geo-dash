@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(180deg, #0a0a1f 0%, #1a0a2e 50%, #2d1b3d 100%);
+    box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: white;
+}
+
+#score, #best {
+    position: absolute;
+    top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    z-index: 10;
+}
+
+#score {
+    left: 20px;
+    color: #00ffff;
+}
+
+#best {
+    right: 20px;
+    color: #ff00ff;
+}
+
+#powerup-indicator {
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffff00;
+    text-shadow: 0 0 15px rgba(255, 255, 0, 0.8);
+    animation: pulse 0.5s infinite;
+    z-index: 10;
+}
+
+#powerup-indicator.hidden {
+    display: none;
+}
+
+#instructions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 20px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    animation: pulse 2s infinite;
+}
+
+#instructions div {
+    margin: 10px 0;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px 60px;
+    border-radius: 20px;
+    border: 3px solid #ff00ff;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+}
+
+#game-over h1 {
+    font-size: 48px;
+    color: #ff00ff;
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+    margin-bottom: 20px;
+    animation: glitch 1s infinite;
+}
+
+#game-over p {
+    font-size: 24px;
+    margin: 10px 0;
+    color: #00ffff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-2px, -2px); }
+    80% { transform: translate(2px, 2px); }
+}
